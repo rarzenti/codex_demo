@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pittsburgh Home Search Helper</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="hero card">
+        <p class="eyebrow">Commute + family proximity planner</p>
+        <h1>Find Pittsburgh-area neighborhoods that balance work, parents, and Zillow browsing.</h1>
+        <p class="hero-copy">
+          This helper ranks areas between your workplace in Charleroi, your current home base in
+          Lawrenceville, your mom in Trafford, and your in-laws in the Robinson / McKees Rocks area.
+          It uses simple straight-line distance estimates to suggest good compromise neighborhoods,
+          then opens Zillow searches so you can immediately check active listings.
+        </p>
+      </section>
+
+      <section class="controls-grid">
+        <section class="card">
+          <h2>Search priorities</h2>
+          <div class="control-group">
+            <label for="workWeight">Work commute weight</label>
+            <input id="workWeight" type="range" min="1" max="10" value="5" />
+            <output id="workWeightValue">5</output>
+          </div>
+          <div class="control-group">
+            <label for="momWeight">Mom proximity weight</label>
+            <input id="momWeight" type="range" min="1" max="10" value="3" />
+            <output id="momWeightValue">3</output>
+          </div>
+          <div class="control-group">
+            <label for="inLawWeight">In-laws proximity weight</label>
+            <input id="inLawWeight" type="range" min="1" max="10" value="3" />
+            <output id="inLawWeightValue">3</output>
+          </div>
+          <div class="control-group">
+            <label for="maxBudget">Target max price</label>
+            <input id="maxBudget" type="number" min="50000" step="10000" value="350000" />
+          </div>
+          <button id="rerankButton" class="primary-button">Rank ideal areas</button>
+        </section>
+
+        <section class="card">
+          <h2>Anchor locations used by the planner</h2>
+          <ul class="anchor-list">
+            <li><strong>Work:</strong> 1 Power Lane, Charleroi, PA</li>
+            <li><strong>Current reference point:</strong> Lawrenceville, Pittsburgh, PA</li>
+            <li><strong>Mom:</strong> 291 Hillcrest Drive, Trafford, PA</li>
+            <li><strong>In-laws:</strong> 111 Lakeview Dr, McKees Rocks / Robinson area, PA</li>
+          </ul>
+          <p class="fine-print">
+            Distance estimates are approximate and intended for first-pass screening. After you pick a
+            few neighborhoods, confirm live driving times in Zillow, Google Maps, or Waze.
+          </p>
+        </section>
+      </section>
+
+      <section class="card">
+        <div class="results-header">
+          <div>
+            <p class="eyebrow">Best-fit neighborhoods</p>
+            <h2>Ranked suggestions</h2>
+          </div>
+          <p id="summaryText" class="summary-text"></p>
+        </div>
+        <div id="results" class="results-grid" aria-live="polite"></div>
+      </section>
+    </main>
+
+    <template id="resultCardTemplate">
+      <article class="result-card">
+        <div class="result-topline">
+          <span class="rank-badge"></span>
+          <span class="score-pill"></span>
+        </div>
+        <h3 class="area-name"></h3>
+        <p class="area-description"></p>
+        <dl class="metric-list">
+          <div>
+            <dt>Approx. to work</dt>
+            <dd class="work-distance"></dd>
+          </div>
+          <div>
+            <dt>Approx. to mom</dt>
+            <dd class="mom-distance"></dd>
+          </div>
+          <div>
+            <dt>Approx. to in-laws</dt>
+            <dd class="inlaw-distance"></dd>
+          </div>
+          <div>
+            <dt>Why it ranks well</dt>
+            <dd class="fit-reason"></dd>
+          </div>
+        </dl>
+        <div class="actions-row">
+          <a class="primary-button zillow-link" target="_blank" rel="noreferrer noopener">View on Zillow</a>
+          <a class="secondary-link map-link" target="_blank" rel="noreferrer noopener">Map commute triangle</a>
+        </div>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
